@@ -3,7 +3,6 @@ import { fifoDeduct, rollbackSaleMovements } from './inventoryService';
 
 type SaleItemInput = { productId: string; quantity: number; unitPrice: number };
 
-// Creates a sale, inserts line items, and triggers FIFO deductions within a single transaction.
 export async function createSale(data: {
   date: string;
   channel?: string;

@@ -34,7 +34,6 @@ export default function App() {
     costs: []
   });
 
-  // Fetches all list endpoints we render in the UI (read-only dashboards).
   const fetchAll = async (jwt: string) => {
     setLoading(true);
     try {
@@ -52,7 +51,6 @@ export default function App() {
     }
   };
 
-  // Handles login, stores token/user, then hydrates all datasets.
   const handleLogin = async (email: string, password: string) => {
     try {
       setError(undefined);
@@ -65,7 +63,6 @@ export default function App() {
     }
   };
 
-  // Clear local auth state; the backend session is stateless (JWT).
   const logout = () => {
     setToken(null);
     setUser(null);

@@ -7,7 +7,6 @@ type Props = {
   onNavigate: (id: string) => void;
 };
 
-// Navigation items representing the high-level ERP modules we surface in read-only mode.
 const links = [
   { id: 'overview', label: 'Overview' },
   { id: 'employees', label: 'Employees' },

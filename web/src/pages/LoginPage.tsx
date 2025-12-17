@@ -20,7 +20,6 @@ export function LoginPage({ onLogin, error }: Props) {
     }
   };
 
-  // Minimal sign-in form; credentials are seeded in the backend for demo purposes.
   return (
     <div style={{ display: 'grid', placeItems: 'center', minHeight: '100vh', background: '#0f172a' }}>
       <div className="panel" style={{ width: 380 }}>

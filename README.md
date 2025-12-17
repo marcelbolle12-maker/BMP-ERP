@@ -39,7 +39,7 @@ A modular ERP backend skeleton built with Node.js, TypeScript, Express, and Pris
 - `src/middlewares/` – authentication, permissions, error handling
 - `prisma/schema.prisma` – database schema
 - `prisma/seed.ts` – seed script
-- `web/` – React UI (Vite + TypeScript) that consumes the API
+
 
 ## Example Requests
 
@@ -61,20 +61,6 @@ curl -X POST http://localhost:3000/api/sales \
     "items":[{"productId":"<productId>","quantity":1,"unitPrice":100}]
   }'
 ```
-
-## Frontend (UI)
-- Located in `web/` (React + Vite, no external fonts).
-- Configure API base (optional): create `web/.env` with `VITE_API_BASE=http://localhost:3000/api`.
-- Install & run UI:
-  ```bash
-  cd web
-  npm install
-  npm run dev
-  ```
-- The UI provides:
-  - Login screen (uses seeded admin credentials)
-  - Overview dashboard with live counts from API
-  - Navigation for Employees, Products, Inventory (FIFO), Sales, Payroll, Costs (read-only listings driven by API data)
 
 ## Notes
 - All non-auth routes require JWT authentication.

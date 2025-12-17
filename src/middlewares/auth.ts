@@ -8,8 +8,6 @@ interface TokenPayload {
   userId: string;
 }
 
-// Verifies the JWT, loads the user including role and direct module grants, and
-// attaches the hydrated user object to req.user for downstream handlers.
 export async function authenticate(req: Request, _res: Response, next: NextFunction) {
   const header = req.headers.authorization;
   if (!header?.startsWith('Bearer ')) {
@@ -24,7 +22,6 @@ export async function authenticate(req: Request, _res: Response, next: NextFunct
     }
 
     const payload = jwt.verify(token, secret) as TokenPayload;
-    // We fetch role + module relations in one go to avoid extra queries later.
     const user = await prisma.user.findUnique({
       where: { id: payload.userId },
       include: {

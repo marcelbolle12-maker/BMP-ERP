@@ -9,7 +9,6 @@ type Props<T> = {
   emptyMessage?: string;
 };
 
-// Simple, unstyled table component to keep pages focused on data and not UI plumbing.
 export function Table<T>({ columns, data, emptyMessage = 'No data' }: Props<T>) {
   return (
     <div className="card" style={{ padding: 0 }}>

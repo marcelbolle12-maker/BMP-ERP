@@ -4,7 +4,6 @@ import { HttpError } from '../middlewares/error';
 
 type Tx = Prisma.TransactionClient;
 
-// Creates a new purchase batch and sets remainingQuantity to the initial quantity.
 export async function createBatch(data: {
   productId: string;
   quantity: number;
@@ -22,8 +21,6 @@ export async function createBatch(data: {
   });
 }
 
-// Generic adjustment (e.g., correction) that optionally targets a specific batch.
-// Positive quantityChange increases stock; negative decreases it.
 export async function adjustInventory(data: {
   batchId?: string;
   productId: string;
@@ -56,8 +53,6 @@ export async function adjustInventory(data: {
   });
 }
 
-// FIFO deduction: walks batches by receivedDate and reduces remainingQuantity until
-// the requested quantity is fulfilled. Throws when stock is insufficient.
 export async function fifoDeduct(
   productId: string,
   quantity: number,
@@ -98,7 +93,6 @@ export async function fifoDeduct(
   return movements;
 }
 
-// Reverts SALE movements for a given reference (sale ID) and restores batch stock.
 export async function rollbackSaleMovements(referenceId: string, client: Tx = prisma) {
   const movements = await client.inventoryMovement.findMany({
     where: { referenceId, type: 'SALE' }

@@ -1,8 +1,5 @@
 import { prisma } from '../db/client';
 
-// Creates a draft payroll run and pre-populates items with a simple placeholder
-// gross/net based on the latest hourly rate. Real calculation logic can replace
-// this stub later while keeping the data shape.
 export async function createPayrollRun(startDate: string, endDate: string) {
   const employees = await prisma.employee.findMany({
     include: { rates: { orderBy: { validFrom: 'desc' }, take: 1 } }

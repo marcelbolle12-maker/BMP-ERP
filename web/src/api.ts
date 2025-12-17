@@ -1,9 +1,7 @@
-// Base API URL; can be overridden via VITE_API_BASE for local/prod switches.
 const base = import.meta.env.VITE_API_BASE || 'http://localhost:3000/api';
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE';
 
-// Lightweight fetch wrapper that injects JSON headers and optional JWT token.
 async function request<T>(path: string, options: { method?: HttpMethod; body?: unknown; token?: string } = {}) {
   const headers: Record<string, string> = { 'Content-Type': 'application/json' };
   if (options.token) {

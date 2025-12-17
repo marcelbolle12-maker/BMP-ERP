@@ -12,7 +12,6 @@ type OverviewData = {
 };
 
 export function OverviewPage({ data }: { data: OverviewData }) {
-  // Aggregated at render time; the API calls run once per login/hard refresh.
   return (
     <div>
       <div className="topbar">

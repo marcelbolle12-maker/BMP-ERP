@@ -17,7 +17,6 @@ const modules = [
   { code: 'KB', name: 'Knowledge Base' }
 ];
 
-// Seeds core modules, an ADMIN role with all module grants, and a default admin user.
 async function main() {
   for (const mod of modules) {
     await prisma.module.upsert({

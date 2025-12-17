@@ -40,6 +40,7 @@ A modular ERP backend skeleton built with Node.js, TypeScript, Express, and Pris
 - `prisma/schema.prisma` – database schema
 - `prisma/seed.ts` – seed script
 
+
 ## Example Requests
 
 ### Login
